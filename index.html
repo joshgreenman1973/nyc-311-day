@@ -153,7 +153,7 @@
   <div class="wrap">
     <div class="kicker"><span class="dot"></span> Live from NYC Open Data · 311</div>
     <h1 class="title">A day on the 311 line</h1>
-    <p class="sub">Pick any New York City police precinct and any day, and this pulls every non-emergency 311 service request from that neighborhood that day — noise, parking, heat, potholes, rats — from the city's own records, and rebuilds the map, the timeline and the resolution breakdown. The third of a trio, alongside the police and fire versions.</p>
+    <p class="sub">Pick any New York City police precinct and any day from Jan. 1, 2020, through today, and this pulls every non-emergency 311 service request from that neighborhood that day — noise, parking, heat, potholes, rats — from the city's own records, and rebuilds the map, the timeline and the resolution breakdown. The third of a trio, alongside the police and fire versions.</p>
     <div class="xlinks">
       <a class="xlink" href="https://joshgreenman1973.github.io/nyc-precinct-day/">🚓 Police 911 version →</a>
       <a class="xlink" href="https://joshgreenman1973.github.io/nyc-fire-medical-day/">🚑 Fire &amp; medical version →</a>
@@ -169,7 +169,7 @@
       <button class="loadbtn" id="load">Load the day</button>
       <button class="randbtn" id="rand" title="Random precinct and day">🎲 Surprise me</button>
     </div>
-    <div class="cbnote">311 is near-real-time. Source: 311 Service Requests, NYC Open Data (erm2-nwe9), clipped to the precinct boundary.</div>
+    <div class="cbnote">Data available from Jan. 1, 2020, through today; 311 updates continuously. The police and fire versions run through Sept. 30, 2026. Source: 311 Service Requests, NYC Open Data (erm2-nwe9), clipped to the precinct boundary.</div>
   </div>
 </div>
 
@@ -264,21 +264,21 @@
 <section style="border-bottom:none">
   <div class="wrap">
     <div class="sec-h">Methodology</div>
-    <h2 class="sec-t">How this works — and its limits</h2>
+    <h2 class="sec-t">How this works, and its limits</h2>
     <div class="methodbox">
       <h3>Source &amp; method</h3>
       <ul>
         <li><b>Data:</b> <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9">311 Service Requests</a>, NYC Open Data (<span class="mono">erm2-nwe9</span>). Queried live in your browser for the date you pick.</li>
         <li><b>Clipped to the precinct:</b> 311 records carry no police-precinct field, so each request is clipped to the precinct's official boundary (<span class="mono">y76i-bdw7</span>) by point-in-polygon — a request counts if its coordinates fall inside this precinct. This matches how the police page defines a precinct.</li>
         <li id="m-current"></li>
-        <li><b>Near-real-time:</b> 311 updates continuously (unlike the six-month-lagged police feed), so you can pick recent days here that have no police counterpart.</li>
+        <li><b>Near-real-time:</b> 311 updates continuously. The police and fire data are published a few months behind, so recent days here have no police or fire counterpart yet.</li>
       </ul>
       <h3>Definitions &amp; caveats</h3>
       <ul>
-        <li><b>“Time to close”</b> = created to closed timestamp. This is <b>resolution</b>, not emergency response — it can be minutes (a police-handled noise call marked closed on scene) or days (a housing-code repair). Agencies close requests very differently, so compare within an agency, not across.</li>
+        <li><b>“Time to close”</b> = created to closed timestamp. It measures <b>resolution</b>, which can take minutes (a police-handled noise call marked closed on scene) or days (a housing-code repair). Agencies close requests very differently, so compare requests within one agency.</li>
         <li><b>Agency codes</b> are the city's; the plain-language name is shown next to each. A few rare codes appear as their raw abbreviation.</li>
         <li><b>“Families”</b> are this tool's grouping of hundreds of raw complaint types; the raw type is always shown in the request log and dot popups.</li>
-        <li><b>Requests, not incidents.</b> One situation can generate several 311 requests, and a request reflects what a resident reported — not a verified condition.</li>
+        <li><b>Requests.</b> Every count here is of requests, and one situation can generate several. A request records what a resident reported; the city may not have confirmed it.</li>
       </ul>
       <button class="aibtn" id="aibtn">⚠ AI caution — read before sharing</button>
       <div class="aipop" id="aipop">
@@ -287,7 +287,7 @@
           <li><b>Verified:</b> every figure is computed in your browser from the raw 311 records returned for your selection — nothing is estimated or cached.</li>
           <li><b>Verified:</b> agency full names were taken from the city's own agency list; map points use the city's own coordinates.</li>
           <li><b>Not independently verified:</b> the accuracy of the underlying 311 records, including how each request was categorized, routed and closed.</li>
-          <li><b>Judgment calls:</b> the complaint “families” grouping is editorial. A single day is a snapshot, not a typical pattern.</li>
+          <li><b>Judgment calls:</b> the complaint “families” grouping is editorial. One day may not reflect a typical pattern.</li>
         </ul>
       </div>
     </div>
@@ -298,7 +298,7 @@
 <footer><div class="wrap">Built from NYC Open Data · 311 Service Requests (erm2-nwe9) · Precinct boundaries (y76i-bdw7) · Map tiles © OpenStreetMap contributors © CARTO. One of a trio with the <a href="https://joshgreenman1973.github.io/nyc-precinct-day/">police</a> and <a href="https://joshgreenman1973.github.io/nyc-fire-medical-day/">fire &amp; medical</a> explorers. · <span class="mono" id="buildstamp">build 1</span></div></footer>
 
 <script>
-const BUILD='3 · 2026-09-26';
+const BUILD='4 · 2026-12-03';
 window.addEventListener('error',function(ev){var s=document.getElementById('status');if(s){s.className='show err';s.textContent='⚠ Page error: '+(ev.message||'unknown')+' (line '+(ev.lineno||'?')+').';}});
 window.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('buildstamp');if(b)b.textContent='build '+BUILD;
   var di=document.getElementById('date'); try{di.max=new Date().toISOString().slice(0,10);}catch(e){di.max='2026-12-31';}});
